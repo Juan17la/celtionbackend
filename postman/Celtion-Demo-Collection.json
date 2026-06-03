@@ -1,0 +1,536 @@
+{
+  "info": {
+    "_postman_id": "celtion-demo-collection",
+    "name": "Celtion Backend - Demo",
+    "description": "Coleccion de pruebas para la demo del backend Celtion. Incluye endpoints de Usuarios y Tareas con datos de prueba pre-cargados.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "1. Listar todos los usuarios (Demo)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Obtiene los 10 usuarios de demo pre-cargados"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Obtener usuario especifico (juan_admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/juan_admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "juan_admin"]
+            },
+            "description": "Busca un usuario existente por username"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Obtener usuario inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/usuario_no_existe",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "usuario_no_existe"]
+            },
+            "description": "Prueba de usuario no encontrado - debe retornar null/404"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Crear nuevo usuario exitoso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"miguel_dev\",\n    \"email\": \"miguel@peciatech.com\",\n    \"fullName\": \"Miguel Developer\",\n    \"role\": \"DEVELOPER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Crea un nuevo usuario con datos validos"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Crear usuario duplicado (debe fallar)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"juan_admin\",\n    \"email\": \"juan2@peciatech.com\",\n    \"fullName\": \"Juan Duplicado\",\n    \"role\": \"ADMIN\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Intenta crear un usuario con username ya existente - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Crear usuario con email invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"test_user\",\n    \"email\": \"email-invalido\",\n    \"fullName\": \"Test User\",\n    \"role\": \"USER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Validacion de email - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "7. Crear usuario con username vacio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"\",\n    \"email\": \"test@peciatech.com\",\n    \"fullName\": \"Test User\",\n    \"role\": \"USER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Validacion de username vacio - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "8. Eliminar usuario existente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/luis_user",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "luis_user"]
+            },
+            "description": "Elimina un usuario de demo existente"
+          },
+          "response": []
+        },
+        {
+          "name": "9. Eliminar usuario inexistente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/usuario_fantasma",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "usuario_fantasma"]
+            },
+            "description": "Intenta eliminar un usuario que no existe - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "10. Crear batch de usuarios (Demo masiva)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"batch_user_{{$randomInt}}\",\n    \"email\": \"batch{{$randomInt}}@peciatech.com\",\n    \"fullName\": \"Usuario Batch {{$randomInt}}\",\n    \"role\": \"USER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Crea un usuario con datos aleatorios para probar carga"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tareas",
+      "item": [
+        {
+          "name": "1. Listar todas las tareas (Demo)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tareas",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tareas"]
+            },
+            "description": "Obtiene las 10 tareas de demo pre-cargadas"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Obtener tarea especifica",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea/Configurar%20MongoDB",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea", "Configurar%20MongoDB"]
+            },
+            "description": "Busca una tarea existente por nombre"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Obtener tarea inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea/Tarea%20Inexistente",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea", "Tarea%20Inexistente"]
+            },
+            "description": "Prueba de tarea no encontrada - debe retornar null"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Crear nueva tarea exitosa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Implementar microservicios\",\n    \"descripcion\": \"Migrar monolito a arquitectura de microservicios con Docker\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Crea una nueva tarea con datos validos"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Crear tarea duplicada (debe fallar)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Configurar MongoDB\",\n    \"descripcion\": \"Descripcion diferente pero mismo nombre\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Intenta crear una tarea con nombre ya existente - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Crear tarea con nombre vacio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"\",\n    \"descripcion\": \"Tarea sin nombre\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Validacion de nombre vacio - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "7. Crear tarea con descripcion vacia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Tarea sin descripcion\",\n    \"descripcion\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Validacion de descripcion vacia - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "8. Eliminar tarea existente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea/Pruebas%20unitarias",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea", "Pruebas%20unitarias"]
+            },
+            "description": "Elimina una tarea de demo existente"
+          },
+          "response": []
+        },
+        {
+          "name": "9. Eliminar tarea inexistente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea/Tarea%20Fantasma",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea", "Tarea%20Fantasma"]
+            },
+            "description": "Intenta eliminar una tarea que no existe - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "10. Crear batch de tareas (Demo masiva)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Tarea batch {{$randomInt}}\",\n    \"descripcion\": \"Descripcion automatica para tarea de prueba numero {{$randomInt}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Crea una tarea con datos aleatorios para probar carga"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Escenarios de Error",
+      "item": [
+        {
+          "name": "JSON malformado (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Tarea rota\",\n    \"descripcion\": \"Este JSON esta malformado\"\n    falta cerrar llave"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Envia JSON malformado - Spring debe retornar 400 Bad Request"
+          },
+          "response": []
+        },
+        {
+          "name": "Campos nulos (null)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": null,\n    \"descripcion\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Envia campos nulos - debe retornar error de validacion"
+          },
+          "response": []
+        },
+        {
+          "name": "Body vacio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Envia body vacio - debe retornar error"
+          },
+          "response": []
+        },
+        {
+          "name": "Datos extremos - nombre muy largo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n    \"descripcion\": \"Nombre extremadamente largo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Prueba con string extremadamente largo"
+          },
+          "response": []
+        },
+        {
+          "name": "Caracteres especiales en nombre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Tarea con <script>alert('xss')</script> & caracteres @#\",\n    \"descripcion\": \"Prueba de caracteres especiales y potencial XSS\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tarea",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tarea"]
+            },
+            "description": "Prueba con caracteres especiales y scripts"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Verificar que el servidor responde",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prueba/tareas",
+              "host": ["{{baseUrl}}"],
+              "path": ["prueba", "tareas"]
+            },
+            "description": "Endpoint rapido para verificar que la app esta levantada"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
