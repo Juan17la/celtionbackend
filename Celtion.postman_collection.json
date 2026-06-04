@@ -1,0 +1,446 @@
+{
+  "info": {
+    "_postman_id": "celtion-api-collection",
+    "name": "Celtion API",
+    "description": "Complete API collection for Celtion Backend (Spring Boot + MongoDB)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Registrar Usuario",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/usuarios/registrar",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"email\": \"juan@example.com\",\n  \"password\": \"password123\",\n  \"rol\": \"CLIENTE\",\n  \"telefono\": \"3001234567\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar Usuario",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Perez Actualizado\",\n  \"email\": \"juan@example.com\",\n  \"telefono\": \"3009876543\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener Usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
+          }
+        },
+        {
+          "name": "Listar por Rol",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/usuarios/rol/{{rol}}"
+          }
+        },
+        {
+          "name": "Listar Profesionales",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/usuarios/profesionales"
+          }
+        },
+        {
+          "name": "Cambiar Estado",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/{{usuarioId}}/estado?estado=ACTIVO",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "usuarios", "{{usuarioId}}", "estado"],
+              "query": [{"key": "estado", "value": "ACTIVO"}]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Foto Perfil",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/usuarios/{{usuarioId}}/foto?urlFoto=https://example.com/foto.jpg",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "usuarios", "{{usuarioId}}", "foto"],
+              "query": [{"key": "urlFoto", "value": "https://example.com/foto.jpg"}]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/usuarios/{{usuarioId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Citas",
+      "item": [
+        {
+          "name": "Crear Cita",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/citas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"cliente123\",\n  \"profesionalId\": \"prof456\",\n  \"servicioId\": \"serv789\",\n  \"fechaHora\": \"2026-06-10T14:00:00.000+00:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener Cita por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/citas/{{citaId}}"
+          }
+        },
+        {
+          "name": "Listar por Cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/citas/cliente/{{clienteId}}"
+          }
+        },
+        {
+          "name": "Listar por Profesional",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/citas/profesional/{{profesionalId}}"
+          }
+        },
+        {
+          "name": "Actualizar Estado Cita",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/{{citaId}}/estado?estado=CONFIRMADA",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "citas", "{{citaId}}", "estado"],
+              "query": [{"key": "estado", "value": "CONFIRMADA"}]
+            }
+          }
+        },
+        {
+          "name": "Cancelar Cita",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/citas/{{citaId}}"
+          }
+        },
+        {
+          "name": "Verificar Disponibilidad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/citas/disponibilidad?profesionalId={{profesionalId}}&fechaHora=2026-06-10T14:00:00.000+00:00&servicioId={{servicioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "citas", "disponibilidad"],
+              "query": [
+                {"key": "profesionalId", "value": "{{profesionalId}}"},
+                {"key": "fechaHora", "value": "2026-06-10T14:00:00.000+00:00"},
+                {"key": "servicioId", "value": "{{servicioId}}"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Servicios",
+      "item": [
+        {
+          "name": "Crear Servicio",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/servicios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Corte de Cabello\",\n  \"descripcion\": \"Corte básico\",\n  \"precio\": 25000,\n  \"duracionMinutos\": 30,\n  \"profesionalId\": \"prof456\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar Servicio",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/servicios/{{servicioId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Corte de Cabello Premium\",\n  \"descripcion\": \"Corte + lavado\",\n  \"precio\": 35000,\n  \"duracionMinutos\": 45\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener Servicio por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/servicios/{{servicioId}}"
+          }
+        },
+        {
+          "name": "Listar por Profesional",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/servicios/profesional/{{profesionalId}}"
+          }
+        },
+        {
+          "name": "Listar Activos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/servicios/activos"
+          }
+        },
+        {
+          "name": "Cambiar Estado",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/servicios/{{servicioId}}/estado?estado=ACTIVO",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "servicios", "{{servicioId}}", "estado"],
+              "query": [{"key": "estado", "value": "ACTIVO"}]
+            }
+          }
+        },
+        {
+          "name": "Configurar Disponibilidad",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/servicios/{{servicioId}}/disponibilidad",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dias\": [\"LUNES\", \"MIERCOLES\"],\n  \"horaInicio\": \"08:00\",\n  \"horaFin\": \"17:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Agregar Excepción",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/servicios/{{servicioId}}/excepciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-06-15\",\n  \"tipo\": \"NO_DISPONIBLE\",\n  \"motivo\": \"Festivo\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transacciones",
+      "item": [
+        {
+          "name": "Crear Transacción",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/transacciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"citaId\": \"cita123\",\n  \"monto\": 25000,\n  \"metodoPago\": \"TARJETA\",\n  \"tipoOperacion\": \"PAGO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener por Cita",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/transacciones/cita/{{citaId}}"
+          }
+        },
+        {
+          "name": "Listar por Usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/transacciones/usuario/{{usuarioId}}"
+          }
+        },
+        {
+          "name": "Actualizar Estado",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/transacciones/{{transaccionId}}/estado?estado=COMPLETADA",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transacciones", "{{transaccionId}}", "estado"],
+              "query": [{"key": "estado", "value": "COMPLETADA"}]
+            }
+          }
+        },
+        {
+          "name": "Procesar Reembolso",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/transacciones/reembolso/{{citaId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calificaciones",
+      "item": [
+        {
+          "name": "Crear Calificación",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/calificaciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"citaId\": \"cita123\",\n  \"puntuacion\": 5,\n  \"comentario\": \"Excelente servicio\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener por Cita",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/calificaciones/cita/{{citaId}}"
+          }
+        },
+        {
+          "name": "Listar por Profesional",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/calificaciones/profesional/{{profesionalId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reasignaciones",
+      "item": [
+        {
+          "name": "Crear Reasignación",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/reasignaciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"citaId\": \"cita123\",\n  \"profesionalAnteriorId\": \"prof456\",\n  \"profesionalNuevoId\": \"prof789\",\n  \"motivo\": \"Indisponibilidad\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener por Cita",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/reasignaciones/cita/{{citaId}}"
+          }
+        },
+        {
+          "name": "Listar por Profesional",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/reasignaciones/profesional/{{profesionalId}}"
+          }
+        },
+        {
+          "name": "Actualizar Estado",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reasignaciones/{{reasignacionId}}/estado?estado=APROBADA",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reasignaciones", "{{reasignacionId}}", "estado"],
+              "query": [{"key": "estado", "value": "APROBADA"}]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "usuarioId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "citaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "servicioId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "profesionalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clienteId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transaccionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reasignacionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rol",
+      "value": "CLIENTE",
+      "type": "string"
+    }
+  ]
+}
